@@ -10,13 +10,19 @@ function setLanguage(lang) {
     });
 
     // Persist preference
-    try { localStorage.setItem('lang', lang); } catch (e) { }
+    try {
+        localStorage.setItem('lang', lang);
+    } catch (error) {
+        // Language switching also works when browser storage is unavailable.
+    }
 }
 
 const langToggle = document.getElementById('langToggle');
-langToggle.addEventListener('click', () => {
-    setLanguage(currentLang === 'en' ? 'zh' : 'en');
-});
+if (langToggle) {
+    langToggle.addEventListener('click', () => {
+        setLanguage(currentLang === 'en' ? 'zh' : 'en');
+    });
+}
 
 // Restore saved language preference
 (function () {
@@ -25,13 +31,19 @@ langToggle.addEventListener('click', () => {
         if (saved === 'zh' || saved === 'en') {
             setLanguage(saved);
         }
-    } catch (e) { }
+    } catch (error) {
+        // Use the page's default language when storage is unavailable.
+    }
 })();
 
 // ===== Navbar Scroll Effect =====
 const navbar = document.getElementById('navbar');
 
 window.addEventListener('scroll', () => {
+    if (!navbar) {
+        return;
+    }
+
     if (window.pageYOffset > 50) {
         navbar.classList.add('scrolled');
     } else {
@@ -43,24 +55,31 @@ window.addEventListener('scroll', () => {
 const navToggle = document.getElementById('navToggle');
 const navMenu = document.getElementById('navMenu');
 
-navToggle.addEventListener('click', () => {
-    navMenu.classList.toggle('active');
-    const spans = navToggle.querySelectorAll('span');
-    const isActive = navMenu.classList.contains('active');
-    spans[0].style.transform = isActive ? 'rotate(-45deg) translate(-4px, 5px)' : 'none';
-    spans[1].style.opacity = isActive ? '0' : '1';
-    spans[2].style.transform = isActive ? 'rotate(45deg) translate(-4px, -5px)' : 'none';
-});
+function setMenuOpen(isOpen) {
+    if (!navToggle || !navMenu) {
+        return;
+    }
 
-// Close menu on link click
-document.querySelectorAll('.nav-link').forEach(link => {
-    link.addEventListener('click', () => {
-        navMenu.classList.remove('active');
-        const spans = navToggle.querySelectorAll('span');
-        spans[0].style.transform = 'none';
-        spans[1].style.opacity = '1';
-        spans[2].style.transform = 'none';
+    navMenu.classList.toggle('active', isOpen);
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+    const spans = navToggle.querySelectorAll('span');
+    if (spans.length < 3) {
+        return;
+    }
+
+    spans[0].style.transform = isOpen ? 'rotate(-45deg) translate(-4px, 5px)' : 'none';
+    spans[1].style.opacity = isOpen ? '0' : '1';
+    spans[2].style.transform = isOpen ? 'rotate(45deg) translate(-4px, -5px)' : 'none';
+}
+
+if (navToggle && navMenu) {
+    navToggle.addEventListener('click', () => {
+        setMenuOpen(!navMenu.classList.contains('active'));
     });
+}
+
+document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => setMenuOpen(false));
 });
 
 // ===== Active Nav Link Highlight =====
@@ -86,11 +105,12 @@ window.addEventListener('scroll', () => {
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
         e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
+        const href = this.getAttribute('href');
+        const target = href && href !== '#' ? document.querySelector(href) : null;
         if (target) {
             window.scrollTo({
                 top: target.offsetTop - 64,
-                behavior: 'smooth'
+                behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
             });
         }
     });
@@ -100,6 +120,10 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 const backToTopBtn = document.getElementById('backToTop');
 
 window.addEventListener('scroll', () => {
+    if (!backToTopBtn) {
+        return;
+    }
+
     if (window.pageYOffset > 400) {
         backToTopBtn.classList.add('visible');
     } else {
@@ -107,28 +131,35 @@ window.addEventListener('scroll', () => {
     }
 });
 
-backToTopBtn.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-});
+if (backToTopBtn) {
+    backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({
+            top: 0,
+            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+        });
+    });
+}
 
 // ===== Scroll Fade-in =====
 const fadeElements = document.querySelectorAll(
     '.project-card, .contact-card, .skill-group, .edu-item, .about-content, .news-list'
 );
 
-const fadeObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            fadeObserver.unobserve(entry.target);
-        }
+if ('IntersectionObserver' in window) {
+    const fadeObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                fadeObserver.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.15,
+        rootMargin: '0px 0px -40px 0px'
     });
-}, {
-    threshold: 0.15,
-    rootMargin: '0px 0px -40px 0px'
-});
 
-fadeElements.forEach(el => {
-    el.classList.add('fade-in');
-    fadeObserver.observe(el);
-});
+    fadeElements.forEach(element => {
+        element.classList.add('fade-in');
+        fadeObserver.observe(element);
+    });
+}

@@ -125,7 +125,7 @@ section {
 .nav-menu {
     display: flex;
     list-style: none;
-    gap: 28px;
+    gap: 16px;
 }
 
 .nav-link {
@@ -813,4 +813,92 @@ a.contact-card:hover {
     .container {
         padding: 0 16px;
     }
+}
+/* ===== Research Portfolio ===== */
+.hero-focus {
+    max-width: 540px;
+    margin: 20px 0;
+    font-size: 1.05rem;
+    color: var(--color-text);
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.hero-actions__link {
+    padding: 7px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.hero-actions__link:hover {
+    background: var(--color-accent-light);
+    border-color: var(--color-accent);
+}
+
+.project-card--featured {
+    grid-column: 1 / -1;
+}
+
+.project-status {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 2px 9px;
+    border-radius: 4px;
+    background: var(--color-tag-bg);
+    color: var(--color-text-secondary);
+    font-size: 0.8rem;
+}
+
+.project-card .project-result {
+    color: var(--color-text);
+    font-weight: 600;
+}
+
+.projects-more,
+.course-details {
+    margin-top: 28px;
+}
+
+.projects-more summary,
+.course-details summary {
+    cursor: pointer;
+    color: var(--color-text-secondary);
+    font-weight: 500;
+    margin-bottom: 18px;
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .fade-in {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.nav-toggle {
+    border: 0;
+    background: transparent;
+    font: inherit;
 }

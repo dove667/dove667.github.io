@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sihua Zhang - Curriculum Vitae</title>
+    <style>
+        @page { size: A4; margin: 14mm 16mm; }
+        * { box-sizing: border-box; }
+        body {
+            max-width: 178mm;
+            margin: 24px auto;
+            font-family: Arial, "PingFang SC", sans-serif;
+            color: #2c3e50;
+            font-size: 10pt;
+            line-height: 1.4;
+        }
+        h1 { margin: 0 0 3px; font-size: 23pt; letter-spacing: -0.4px; }
+        h2 {
+            margin: 13px 0 6px;
+            padding-bottom: 3px;
+            border-bottom: 1px solid #e8e8e8;
+            font-size: 10.5pt;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+        }
+        h3 { margin: 0; font-size: 10.5pt; }
+        p { margin: 3px 0; }
+        a { color: #4a6cf7; text-decoration: none; }
+        ul { margin: 4px 0 0; padding-left: 15px; }
+        li { margin-bottom: 3px; }
+        article { margin-bottom: 9px; break-inside: avoid; }
+        .row { display: flex; justify-content: space-between; gap: 12px; }
+        .meta { color: #5a6a7a; font-size: 9pt; }
+        .links { flex-shrink: 0; font-size: 9pt; }
+        .focus { margin-top: 8px; }
+        @media print { body { margin: 0; } }
+        @media (max-width: 640px) {
+            body { margin: 20px; }
+            .row { flex-wrap: wrap; gap: 2px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Sihua Zhang <span lang="zh-CN">张思华</span> <span class="meta">Dove</span></h1>
+        <p>Undergraduate, School of Artificial Intelligence, SUSTech</p>
+        <p class="meta">
+            <a href="mailto:12410106@mail.sustech.edu.cn">12410106@mail.sustech.edu.cn</a> ·
+            <a href="https://github.com/dove667" rel="noopener noreferrer">github.com/dove667</a> ·
+            <a href="https://dove667.github.io" rel="noopener noreferrer">dove667.github.io</a>
+        </p>
+        <p class="focus">Research focus: interaction decisions for real-time voice agents,
+            turn-taking, interaction data and evaluation.</p>
+    </header>
+
+    <section>
+        <h2>Education</h2>
+        <div class="row">
+            <h3>Southern University of Science and Technology (SUSTech)</h3>
+            <span class="meta">2024 - 2028 (expected)</span>
+        </div>
+        <p>B.Eng. in Artificial Intelligence · GPA: 3.75/4.0 (Year 1), 3.94/4.0 (Year 2)</p>
+    </section>
+
+    <section>
+        <h2>Research Experience</h2>
+        <div class="row">
+            <h3>Undergraduate Student - Guanhua Chen's Group</h3>
+            <span class="meta">2026 - Present</span>
+        </div>
+        <p class="meta">Department of Statistics and Data Science, SUSTech</p>
+        <p>Research native full-duplex multimodal LLMs and systems with turn-taking
+            prediction modules. Develop infrastructure supporting full-duplex interaction,
+            data synthesis and annotation, and model-harness co-evolution.</p>
+    </section>
+
+    <section>
+        <h2>Selected Work</h2>
+        <article>
+            <div class="row">
+                <h3>duplex-harness - Full-Duplex Research Infrastructure</h3>
+                <span class="links">
+                    <a href="https://github.com/dove667/duplex-harness" rel="noopener noreferrer">Code</a> ·
+                    <a href="https://github.com/dove667/duplex-harness/blob/main/docs/architecture.md"
+                        rel="noopener noreferrer">Architecture</a>
+                </span>
+            </div>
+            <p class="meta">In development · Open-source systems project · Public since Oct 7, 2026</p>
+            <ul>
+                <li>Developing a Pipecat-based harness with shared state prediction and floor
+                    policy for offline dual-track audio replay and live SmallWebRTC input.</li>
+                <li>Current implementation logs interaction events, decision intents, metrics
+                    and structured errors. Response generation and TTS are planned next.</li>
+            </ul>
+        </article>
+        <article>
+            <div class="row">
+                <h3>Jev-Duplex - Text-Based Turn-Taking Evaluation</h3>
+                <span class="links">
+                    <a href="https://github.com/dove667/Jev-Duplex" rel="noopener noreferrer">Code</a> ·
+                    <a href="https://github.com/dove667/Jev-Duplex/blob/main/EXPERIMENT_REPORT.md"
+                        rel="noopener noreferrer">Report</a>
+                </span>
+            </div>
+            <p class="meta">Completed · Open-source research project · Released Oct 7, 2026</p>
+            <ul>
+                <li>Built a zero-shot four-state baseline on 800 EasyTurn clips using
+                    Qwen3-ASR-1.7B transcription and Jev; compared ASR and reference-text inputs.</li>
+                <li>Achieved macro accuracy of <strong>92.17% with ASR text</strong> and
+                    <strong>95.42% with reference text</strong> (overall: 89.75% / 94.38%).
+                    Analyzed semantic cues, class-wise results and decision probabilities;
+                    released executed notebooks, predictions and an experiment report.</li>
+            </ul>
+        </article>
+        <article>
+            <div class="row">
+                <h3>Muon Optimizer on nanoGPT</h3>
+                <span class="links">
+                    <a href="https://github.com/dove667/muon-nanogpt" rel="noopener noreferrer">Code</a> ·
+                    <a href="https://github.com/dove667/muon-nanogpt/blob/main/docs/final_report/report.pdf"
+                        rel="noopener noreferrer">Report</a>
+                </span>
+            </div>
+            <p class="meta">Mathematical Foundations of AI course project · SUSTech</p>
+            <ul>
+                <li>Studied Newton-Schulz schedules for GPT pretraining on 100M FineWeb-10B
+                    tokens using one RTX 4090. Muon validation loss: <strong>4.28-4.53</strong>;
+                    AdamW: <strong>5.37</strong>. Multi-seed experiments supported fast5.</li>
+                <li>Found that deeper orthogonalization improved update geometry without
+                    further validation-loss gains.</li>
+            </ul>
+        </article>
+    </section>
+
+    <section>
+        <h2>Additional Projects &amp; Skills</h2>
+        <p><a href="https://github.com/dove667/LongContextLM-Survey" rel="noopener noreferrer">
+            Long-Context LM Survey</a>: compared Llama-3.1-8B and Falcon3-Mamba-7B on RULER
+            and LongBench; profiled HF/vLLM TTFT, TPOT and memory.</p>
+        <p><a href="https://github.com/dove667/SUSTech-RAG" rel="noopener noreferrer">SUSTech RAG</a>:
+            built data acquisition, retrieval and generation with frontend/backend services.</p>
+        <p><strong>Tools:</strong> Python, C/C++, PyTorch, Hugging Face, vLLM, Pipecat,
+            Git, Linux, Docker, Jupyter.</p>
+        <p class="meta">Selected self-study: CS336 (Stanford) · CSE 234 (UC San Diego) ·
+            CS 285 (UC Berkeley) · 6.S184 Flow &amp; Diffusion Models (MIT)</p>
+    </section>
+</body>
+</html>
