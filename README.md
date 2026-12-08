@@ -1,6 +1,6 @@
 # Sihua Zhang · 个人主页
 
-南方科技大学人工智能学院 2024 级本科生的个人主页，支持中英文切换，重点展示原生全双工多模态大模型、turn-taking prediction 模块系统，以及支持全双工交互、数据合成与标注、模型与 Harness 协同进化的基础设施。
+南方科技大学 2024 级本科生的个人主页，支持中英文切换。研究方向为知识蒸馏与推理能力迁移（包括 OPD 和学习动力学），以及实时语音与全双工交互。与平安科技合作，研究企业级全双工交互模型与系统；同时研究基于文本语言模型的资源高效全双工语音交互。
 
 🔗 **Live**: [dove667.github.io](https://dove667.github.io)
 
@@ -13,8 +13,6 @@
 
 ## 代表成果
 
-- [duplex-harness](https://github.com/dove667/duplex-harness)：于 2026 年 10 月 7 日公开，目前持续开发中的全双工研究框架，共享离线回放与在线交互的决策链路。
-- [Jev-Duplex](https://github.com/dove667/Jev-Duplex)：已完成，于 2026 年 10 月 7 日发布的 EasyTurn 文本话轮判断实验，含 notebook、预测结果和报告。
 - [Muon-nanoGPT](https://github.com/dove667/muon-nanogpt)：优化器预训练对照实验。
 
 ## 简历维护
@@ -22,7 +20,7 @@
 [SihuaZhang_CV.html](SihuaZhang_CV.html) 是可编辑的英文简历源文件。
 修改后用浏览器打开，打印时选择 A4、关闭页眉页脚，将 PDF 保存为
 `SihuaZhang_CV.pdf`，与主页下载链接保持一致。交付前核对页数、链接和排版。
-项目状态与实验指标同步维护在主页和简历中。
+研究方向与项目状态同步维护在主页和简历中。
 
 ## 文件结构
 

@@ -50,8 +50,8 @@
             <a href="https://github.com/dove667" rel="noopener noreferrer">github.com/dove667</a> ·
             <a href="https://dove667.github.io" rel="noopener noreferrer">dove667.github.io</a>
         </p>
-        <p class="focus">Research focus: interaction decisions for real-time voice agents,
-            turn-taking, interaction data and evaluation.</p>
+        <p class="focus">Research focus: knowledge distillation, reasoning transfer, learning dynamics,
+            and real-time voice and full-duplex interaction.</p>
     </header>
 
     <section>
@@ -70,49 +70,15 @@
             <span class="meta">2026 - Present</span>
         </div>
         <p class="meta">Department of Statistics and Data Science, SUSTech</p>
-        <p>Research native full-duplex multimodal LLMs and systems with turn-taking
-            prediction modules. Develop infrastructure supporting full-duplex interaction,
-            data synthesis and annotation, and model-harness co-evolution.</p>
+        <p>Explore on-policy distillation (OPD) and learning dynamics,
+            focusing on reasoning transfer from teachers to students (since 2026.11; ongoing).</p>
+        <p>Research enterprise-level full-duplex interaction models and systems
+            in collaboration with Ping An Technology. Also research resource-efficient full-duplex voice interaction
+            based on text language models (ongoing).</p>
     </section>
 
     <section>
         <h2>Selected Work</h2>
-        <article>
-            <div class="row">
-                <h3>duplex-harness - Full-Duplex Research Infrastructure</h3>
-                <span class="links">
-                    <a href="https://github.com/dove667/duplex-harness" rel="noopener noreferrer">Code</a> ·
-                    <a href="https://github.com/dove667/duplex-harness/blob/main/docs/architecture.md"
-                        rel="noopener noreferrer">Architecture</a>
-                </span>
-            </div>
-            <p class="meta">In development · Open-source systems project · Public since Oct 7, 2026</p>
-            <ul>
-                <li>Developing a Pipecat-based harness with shared state prediction and floor
-                    policy for offline dual-track audio replay and live SmallWebRTC input.</li>
-                <li>Current implementation logs interaction events, decision intents, metrics
-                    and structured errors. Response generation and TTS are planned next.</li>
-            </ul>
-        </article>
-        <article>
-            <div class="row">
-                <h3>Jev-Duplex - Text-Based Turn-Taking Evaluation</h3>
-                <span class="links">
-                    <a href="https://github.com/dove667/Jev-Duplex" rel="noopener noreferrer">Code</a> ·
-                    <a href="https://github.com/dove667/Jev-Duplex/blob/main/EXPERIMENT_REPORT.md"
-                        rel="noopener noreferrer">Report</a>
-                </span>
-            </div>
-            <p class="meta">Completed · Open-source research project · Released Oct 7, 2026</p>
-            <ul>
-                <li>Built a zero-shot four-state baseline on 800 EasyTurn clips using
-                    Qwen3-ASR-1.7B transcription and Jev; compared ASR and reference-text inputs.</li>
-                <li>Achieved macro accuracy of <strong>92.17% with ASR text</strong> and
-                    <strong>95.42% with reference text</strong> (overall: 89.75% / 94.38%).
-                    Analyzed semantic cues, class-wise results and decision probabilities;
-                    released executed notebooks, predictions and an experiment report.</li>
-            </ul>
-        </article>
         <article>
             <div class="row">
                 <h3>Muon Optimizer on nanoGPT</h3>
@@ -134,14 +100,12 @@
     </section>
 
     <section>
-        <h2>Additional Projects &amp; Skills</h2>
+        <h2>Additional Projects</h2>
         <p><a href="https://github.com/dove667/LongContextLM-Survey" rel="noopener noreferrer">
             Long-Context LM Survey</a>: compared Llama-3.1-8B and Falcon3-Mamba-7B on RULER
             and LongBench; profiled HF/vLLM TTFT, TPOT and memory.</p>
         <p><a href="https://github.com/dove667/SUSTech-RAG" rel="noopener noreferrer">SUSTech RAG</a>:
             built data acquisition, retrieval and generation with frontend/backend services.</p>
-        <p><strong>Tools:</strong> Python, C/C++, PyTorch, Hugging Face, vLLM, Pipecat,
-            Git, Linux, Docker, Jupyter.</p>
         <p class="meta">Selected self-study: CS336 (Stanford) · CSE 234 (UC San Diego) ·
             CS 285 (UC Berkeley) · 6.S184 Flow &amp; Diffusion Models (MIT)</p>
     </section>
