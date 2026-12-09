@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -34,7 +34,11 @@
         .meta { color: #5a6a7a; font-size: 9pt; }
         .links { flex-shrink: 0; font-size: 9pt; }
         .focus { margin-top: 8px; }
-        @media print { body { margin: 0; } }
+        .cv-page + .cv-page { margin-top: 48px; }
+        @media print {
+            body { margin: 0; }
+            .cv-page + .cv-page { margin-top: 0; break-before: page; }
+        }
         @media (max-width: 640px) {
             body { margin: 20px; }
             .row { flex-wrap: wrap; gap: 2px; }
@@ -42,6 +46,66 @@
     </style>
 </head>
 <body>
+<main>
+<div class="cv-page" lang="zh-CN">
+    <header>
+        <h1>张思华 <span class="meta">Sihua Zhang · Dove</span></h1>
+        <p>南方科技大学人工智能学院 · 本科生</p>
+        <p class="meta">
+            <a href="mailto:12410106@mail.sustech.edu.cn">12410106@mail.sustech.edu.cn</a> ·
+            <a href="https://github.com/dove667" rel="noopener noreferrer">github.com/dove667</a> ·
+            <a href="https://dove667.github.io" rel="noopener noreferrer">dove667.github.io</a>
+        </p>
+        <p class="focus">研究方向：知识蒸馏、学习动力学、实时语音与全双工交互。</p>
+    </header>
+
+    <section>
+        <h2>教育经历</h2>
+        <div class="row">
+            <h3>南方科技大学</h3>
+            <span class="meta">2024 - 2028（预计毕业）</span>
+        </div>
+        <p>人工智能专业 · 工学学士 · GPA：大一 3.75/4.0，大二 3.94/4.0</p>
+    </section>
+
+    <section>
+        <h2>科研经历</h2>
+        <div class="row">
+            <h3>陈冠华老师课题组 · 本科生</h3>
+            <span class="meta">2026 - 至今</span>
+        </div>
+        <p class="meta">南方科技大学统计与数据科学系</p>
+        <p>探索 on-policy distillation（OPD）与学习动力学，关注推理能力如何从教师模型迁移到学生模型（2026.11 起，进行中）。</p>
+        <p>与平安科技合作，研究企业级全双工交互模型与系统。同时研究基于文本语言模型的资源高效全双工语音交互（进行中）。</p>
+    </section>
+
+    <section>
+        <h2>代表项目</h2>
+        <article>
+            <div class="row">
+                <h3>Muon 优化器 × nanoGPT</h3>
+                <span class="links">
+                    <a href="https://github.com/dove667/muon-nanogpt" rel="noopener noreferrer">代码</a> ·
+                    <a href="https://github.com/dove667/muon-nanogpt/blob/main/docs/final_report/report.pdf"
+                        rel="noopener noreferrer">报告</a>
+                </span>
+            </div>
+            <p class="meta">人工智能数学基础课程项目 · 南方科技大学</p>
+            <ul>
+                <li>在单张 RTX 4090 上，使用 FineWeb-10B 的 1 亿 tokens，研究 Newton-Schulz 正交化系数调度对 GPT 预训练的影响。Muon 验证损失为 <strong>4.28-4.53</strong>，AdamW 为 <strong>5.37</strong>；多随机种子实验支持 fast5 方案。</li>
+                <li>发现更深的正交化改善了更新几何，但未带来进一步的验证损失收益。</li>
+            </ul>
+        </article>
+    </section>
+
+    <section>
+        <h2>其他项目</h2>
+        <p><a href="https://github.com/dove667/LongContextLM-Survey" rel="noopener noreferrer">长上下文大模型综述</a>：在 RULER 与 LongBench 上对比 Llama-3.1-8B 与 Falcon3-Mamba-7B，并分析 HF/vLLM 的首 token 延迟、逐 token 延迟与显存占用。</p>
+        <p><a href="https://github.com/dove667/SUSTech-RAG" rel="noopener noreferrer">南科大 RAG 问答系统</a>：实现数据获取、检索与生成流程，以及前后端服务。</p>
+        <p class="meta">部分自学课程：CS336（斯坦福大学）· CSE 234（加州大学圣迭戈分校）· CS 285（加州大学伯克利分校）· 6.S184 Flow &amp; Diffusion Models（麻省理工学院）</p>
+    </section>
+</div>
+<div class="cv-page" lang="en">
     <header>
         <h1>Sihua Zhang <span lang="zh-CN">张思华</span> <span class="meta">Dove</span></h1>
         <p>Undergraduate, School of Artificial Intelligence, SUSTech</p>
@@ -50,7 +114,7 @@
             <a href="https://github.com/dove667" rel="noopener noreferrer">github.com/dove667</a> ·
             <a href="https://dove667.github.io" rel="noopener noreferrer">dove667.github.io</a>
         </p>
-        <p class="focus">Research focus: knowledge distillation, reasoning transfer, learning dynamics,
+        <p class="focus">Research focus: knowledge distillation, learning dynamics,
             and real-time voice and full-duplex interaction.</p>
     </header>
 
@@ -109,5 +173,8 @@
         <p class="meta">Selected self-study: CS336 (Stanford) · CSE 234 (UC San Diego) ·
             CS 285 (UC Berkeley) · 6.S184 Flow &amp; Diffusion Models (MIT)</p>
     </section>
+
+</div>
+</main>
 </body>
 </html>

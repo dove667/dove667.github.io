@@ -17,7 +17,7 @@
 
 ## 简历维护
 
-[SihuaZhang_CV.html](SihuaZhang_CV.html) 是可编辑的英文简历源文件。
+[SihuaZhang_CV.html](SihuaZhang_CV.html) 是可编辑的双语简历源文件，中文在前、英文在后，各占一页。
 修改后用浏览器打开，打印时选择 A4、关闭页眉页脚，将 PDF 保存为
 `SihuaZhang_CV.pdf`，与主页下载链接保持一致。交付前核对页数、链接和排版。
 研究方向与项目状态同步维护在主页和简历中。
