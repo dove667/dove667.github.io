@@ -421,6 +421,7 @@ section {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
+    gap: 12px;
     margin-bottom: 10px;
 }
 
@@ -449,6 +450,20 @@ section {
     color: var(--color-text-secondary);
     line-height: 1.65;
     margin-bottom: 14px;
+}
+
+.project-card .project-context {
+    color: var(--color-text-muted);
+    font-size: 0.82rem;
+    margin-bottom: 8px;
+}
+
+.project-date,
+.research-date {
+    flex-shrink: 0;
+    color: var(--color-text-muted);
+    font-size: 0.82rem;
+    font-variant-numeric: tabular-nums;
 }
 
 .project-tags {
@@ -624,46 +639,38 @@ a.contact-card:hover {
     background: var(--color-bg-alt);
 }
 
-.research-intro {
+.research-group {
     max-width: 720px;
-    color: var(--color-text-secondary);
-    font-size: 0.98rem;
-    line-height: 1.85;
-    margin-bottom: 28px;
 }
 
-.research-intro a {
-    color: var(--color-accent);
-    text-decoration: none;
+.research-group + .research-group {
+    margin-top: 28px;
 }
 
-.research-intro a:hover {
-    text-decoration: underline;
-}
-
-.research-focus-list {
-    list-style: none;
-    padding-left: 0;
-    max-width: 720px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px 24px;
-}
-
-.research-focus-list li {
-    font-size: 0.92rem;
-    color: var(--color-text-secondary);
-    padding: 3px 0;
-    padding-left: 16px;
-    position: relative;
-}
-
-.research-focus-list li::before {
-    content: '·';
-    position: absolute;
-    left: 4px;
+.research-group__affiliation {
     color: var(--color-text-muted);
-    font-weight: 700;
+    font-size: 0.88rem;
+}
+
+.research-topic {
+    margin-top: 14px;
+    padding-left: 14px;
+    border-left: 2px solid var(--color-border);
+}
+
+.research-topic__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 16px;
+}
+
+.research-topic p {
+    margin-top: 6px;
+    color: var(--color-text-secondary);
+    font-size: 0.94rem;
+    line-height: 1.75;
 }
 
 /* ===== News ===== */
@@ -840,10 +847,6 @@ a.contact-card:hover {
 .hero-actions__link:hover {
     background: var(--color-accent-light);
     border-color: var(--color-accent);
-}
-
-.project-card--featured {
-    grid-column: 1 / -1;
 }
 
 .project-status {

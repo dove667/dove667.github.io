@@ -1,8 +1,6 @@
 # Sihua Zhang · 个人主页
 
-南方科技大学 2024 级本科生的个人主页，支持中英文切换。研究方向为知识蒸馏与推理能力迁移（包括 OPD 和学习动力学，2026.11 起），以及实时语音与全双工交互。自 2026.09 起与平安科技合作，研究企业级全双工交互模型与系统，参与技术路线的制定、数据管线和 harness 的设计与研发。
-
-2026.04 - 2026.07，研究低资源场景下的 LLM 高效推理，探索 KV Cache 的管理与压缩。
+南方科技大学 2024 级本科生的双语个人主页。研究方向为实时语音与全双工交互、知识蒸馏和学习动力学。主页收录平安科技合作、OPD、低资源推理和 iMED 教育智能等科研经历，以及教育背景与奖学金。
 
 🔗 **Live**: [dove667.github.io](https://dove667.github.io)
 
@@ -16,6 +14,9 @@
 ## 代表成果
 
 - [Muon-nanoGPT](https://github.com/dove667/muon-nanogpt)：优化器预训练对照实验。
+- [长上下文大模型综述与实验](https://github.com/dove667/LongContextLM-Survey)：长上下文能力和推理性能对照。
+- [南科大 RAG 问答系统](https://github.com/dove667/SUSTech-RAG)：面向校园公开网页的检索增强问答。
+- [CloverLeaf 编译优化](https://github.com/dove667/CloverLeaf_SCC)：南科大超算竞赛编译优化挑战赛单项第一。
 
 ## 简历维护
 
