@@ -5,39 +5,58 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sihua Zhang - Curriculum Vitae</title>
     <style>
-        @page { size: A4; margin: 14mm 16mm; }
+        @page { size: A4; margin: 8mm 14mm; }
+        :root {
+            --ink: #202833;
+            --muted: #475568;
+            --blue: #245da6;
+            --blue-border: #4686dc;
+            --blue-tint: #eef5fc;
+        }
         * { box-sizing: border-box; }
         body {
             max-width: 178mm;
             margin: 24px auto;
             font-family: Arial, "PingFang SC", sans-serif;
-            color: #000;
+            color: var(--ink);
             background: #fff;
             font-size: 10pt;
             line-height: 1.4;
         }
-        h1 { margin: 0 0 3px; font-size: 23pt; letter-spacing: -0.4px; }
+        .cv-page > header { text-align: center; }
+        h1 { margin: 0 0 3px; font-size: 24pt; line-height: 1.15; letter-spacing: -0.4px; }
+        h1 .meta { font-size: 11pt; }
         h2 {
             margin: 13px 0 6px;
-            padding-bottom: 3px;
-            border-bottom: 1px solid #000;
+            padding: 2px 8px;
+            border-left: 3px solid var(--blue-border);
+            background: var(--blue-tint);
+            color: var(--blue);
             font-size: 10.5pt;
-            letter-spacing: 0.7px;
-            text-transform: uppercase;
         }
         h3 { margin: 0; font-size: 10.5pt; }
         p { margin: 3px 0; }
-        a { color: inherit; text-decoration: none; }
+        a { color: var(--blue); text-decoration: none; }
+        a:hover, a:focus-visible { text-decoration: underline; }
         ul { margin: 4px 0 0; padding-left: 15px; }
         li { margin-bottom: 3px; }
         article { margin-bottom: 9px; break-inside: avoid; }
         .row { display: flex; justify-content: space-between; gap: 12px; }
-        .meta { font-size: 9pt; }
+        .meta { color: var(--muted); font-size: 9pt; }
+        .project-date { flex-shrink: 0; }
         .links { flex-shrink: 0; font-size: 9pt; }
-        .focus { margin-top: 8px; }
+        .research-group + .research-group { margin-top: 6px; }
+        .research-group article { margin-left: 9px; }
+        .research-group h4 { margin: 0; font-size: inherit; }
+        .research-group .row > .meta { flex-shrink: 0; }
+        .focus { margin-top: 5px; }
         .cv-page + .cv-page { margin-top: 48px; }
         @media print {
-            body { margin: 0; }
+            body { max-width: none; margin: 0; font-size: 9.4pt; line-height: 1.22; }
+            h2 { margin-top: 9px; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+            p { margin-block: 2px; }
+            article { margin-bottom: 3px; }
+            li { margin-bottom: 1px; }
             .cv-page + .cv-page { margin-top: 0; break-before: page; }
         }
         @media (max-width: 640px) {
@@ -50,14 +69,14 @@
 <main>
 <div class="cv-page" lang="zh-CN">
     <header>
-        <h1>张思华 <span class="meta">Sihua Zhang · Dove</span></h1>
+        <h1>张思华 <span class="meta">Sihua Zhang</span></h1>
         <p>南方科技大学人工智能学院 · 本科生</p>
         <p class="meta">
             <a href="mailto:12410106@mail.sustech.edu.cn">12410106@mail.sustech.edu.cn</a> ·
             <a href="https://github.com/dove667" rel="noopener noreferrer">github.com/dove667</a> ·
             <a href="https://dove667.github.io" rel="noopener noreferrer">dove667.github.io</a>
         </p>
-        <p class="focus">研究方向：知识蒸馏、学习动力学、实时语音与全双工交互。</p>
+        <p class="focus">研究方向：实时语音与全双工交互、知识蒸馏、学习动力学</p>
     </header>
 
     <section>
@@ -67,38 +86,64 @@
             <span class="meta">2024 - 2028（预计毕业）</span>
         </div>
         <p>人工智能专业 · 工学学士 · GPA：大一 3.75/4.0，大二 3.94/4.0</p>
+        <p>2026 年获南方科技大学「日新」校训奖学金。</p>
     </section>
 
     <section>
         <h2>科研经历</h2>
-        <div class="row">
+        <section class="research-group">
             <h3>陈冠华老师课题组 · 本科生</h3>
-        </div>
-        <p class="meta">南方科技大学统计与数据科学系</p>
-        <article>
+            <p class="meta">南方科技大学统计与数据科学系</p>
+            <article>
+                <div class="row">
+                    <h4>On-policy Distillation（OPD）· 学习动力学与训练效率</h4>
+                    <span class="meta">2026.11 - 至今</span>
+                </div>
+                <ul>
+                    <li><strong>决策与执行的迁移：</strong>提出决策迁移快于执行能力可能导致 OPD 中的重复生成和长度触顶。在 L40 上开展 Qwen2.5、Qwen3 小规模实验，固定推理前缀，对照「立即作答」与「继续推理」，并测试屏蔽 EOS 梯度的影响。现有证据尚不足以确认因果机制。</li>
+                    <li><strong>异步 rollout 与数据池：</strong>针对反复采样的吞吐瓶颈，探索将 rollout 与参数更新解耦，按策略滞后程度和样本价值筛选、复用和补充轨迹。已复现部分相关方法，自有策略尚未开展对照实验。</li>
+                </ul>
+            </article>
+            <article>
+                <div class="row">
+                    <h4>企业级全双工交互 · 平安科技合作</h4>
+                    <span class="meta">2026.09 - 至今</span>
+                </div>
+                <p class="meta">课题组学生负责人</p>
+                <ul>
+                    <li>面向金融场景的行为管控要求，参与制定基于话轮预测器的技术路线。实现全双工语音智能体 harness 原型，由小型模型高频判断交互状态，结合状态机管理话轮切换，验证了独立控制话轮的可行性。</li>
+                    <li>实现自动化数据标注管线。初步测试中，各标签的精确率和召回率与人工标注的差距均低于 5 个百分点，平安科技正在开展大规模验证。</li>
+                    <li>实现语音数据合成管线原型，覆盖多种复杂的全双工交互场景，为后续话轮预测器训练提供合成数据。</li>
+                </ul>
+            </article>
+            <article>
+                <div class="row">
+                    <h4>低资源场景下的 LLM 高效推理</h4>
+                    <span class="meta">2026.04 - 2026.07</span>
+                </div>
+                <ul>
+                    <li>调研面向显存与带宽受限的长上下文解码，探索按当前查询选择性读取关键 KV 条目，以及淘汰低重要性条目的缓存压缩策略。</li>
+                </ul>
+            </article>
+        </section>
+        <section class="research-group">
             <div class="row">
-                <h3>On-policy Distillation 与学习动力学</h3>
-                <span class="meta">2026.11 - 至今</span>
+                <h3>iMED 课题组 · 教育智能小组 · 本科生</h3>
+                <span class="meta">2025.02 - 2026.04</span>
             </div>
-            <p>研究 on-policy distillation（OPD）与学习动力学，关注推理能力从教师模型向学生模型迁移的机制。</p>
-        </article>
-        <article>
-            <div class="row">
-                <h3>企业级全双工交互 · 平安科技合作</h3>
-                <span class="meta">2026.09 - 至今</span>
-            </div>
-            <ul>
-                <li>研究企业级全双工交互模型与系统，参与技术路线的制定。</li>
-                <li>参与数据管线和 harness 的设计与研发。</li>
-            </ul>
-        </article>
-        <article>
-            <div class="row">
-                <h3>低资源场景下的 LLM 高效推理</h3>
-                <span class="meta">2026.04 - 2026.07</span>
-            </div>
-            <p>研究低资源场景下的 LLM 高效推理，探索 KV Cache 的管理与压缩。</p>
-        </article>
+            <article>
+                <h4>AutoPPT · 教学课件自动生成</h4>
+                <ul>
+                    <li>2025 年下半年开始开发时，缺少可直接将教材转为课件的工具，Agent Skills 也尚未普及。与另一位本科生结合 LLM 和 Slidev，实现长篇电子教材到课堂幻灯片的自动转换。AutoPPT V1.0 软件著作权登记号 2026SR0657993，著作权人为南方科技大学。</li>
+                </ul>
+            </article>
+            <article>
+                <h4>LLM as a Judge 在论文评分场景中的性别偏见</h4>
+                <ul>
+                    <li>设计控制变量和干预实验，探索作者性别线索是否影响 LLM 的论文评分。受样本量限制，研究止于探索阶段。</li>
+                </ul>
+            </article>
+        </section>
     </section>
 
     <section>
@@ -107,37 +152,53 @@
             <div class="row">
                 <h3>Muon 优化器 × nanoGPT</h3>
                 <span class="links">
-                    <a href="https://github.com/dove667/muon-nanogpt" rel="noopener noreferrer">代码</a> ·
+                    <a href="https://github.com/dove667/muon-nanogpt" rel="noopener noreferrer">GitHub</a> ·
                     <a href="https://github.com/dove667/muon-nanogpt/blob/main/docs/final_report/report.pdf"
                         rel="noopener noreferrer">报告</a>
                 </span>
             </div>
-            <p class="meta">人工智能数学基础课程项目 · 南方科技大学</p>
-            <ul>
-                <li>在单张 RTX 4090 上，使用 FineWeb-10B 的 1 亿 tokens，研究 Newton-Schulz 正交化系数调度对 GPT 预训练的影响。Muon 验证损失为 <strong>4.28-4.53</strong>，AdamW 为 <strong>5.37</strong>；多随机种子实验支持 fast5 方案。</li>
-                <li>发现更深的正交化改善了更新几何，但未带来进一步的验证损失收益。</li>
-            </ul>
+            <p class="row meta"><span>人工智能数学基础课程项目 · 南方科技大学</span><span class="project-date">2026.06</span></p>
+            <p>固定模型、训练配置和 1 亿 token 预算，在单张 RTX 4090 上对比 AdamW、Muon 的 Newton–Schulz 系数调度及 Polar Express，测量验证损失、运行时间与更新矩阵频谱。验证损失从 AdamW 的 <strong>5.37</strong> 降至 fast5 的 <strong>4.28</strong>。三组随机种子对照中，fast5 均优于两种更深的正交化配置。</p>
         </article>
-    </section>
-
-    <section>
-        <h2>其他项目</h2>
-        <p><a href="https://github.com/dove667/LongContextLM-Survey" rel="noopener noreferrer">长上下文大模型综述</a>：在 RULER 与 LongBench 上对比 Llama-3.1-8B 与 Falcon3-Mamba-7B，并分析 HF/vLLM 的首 token 延迟、逐 token 延迟与显存占用。</p>
-        <p><a href="https://github.com/dove667/SUSTech-RAG" rel="noopener noreferrer">南科大 RAG 问答系统</a>：实现数据获取、检索与生成流程，以及前后端服务。</p>
-        <p class="meta">部分自学课程：CS336（斯坦福大学）· CSE 234（加州大学圣迭戈分校）· CS 285（加州大学伯克利分校）· 6.S184 Flow &amp; Diffusion Models（麻省理工学院）</p>
+        <article>
+            <div class="row">
+                <h3>长上下文大模型综述与实验</h3>
+                <span class="links"><a href="https://github.com/dove667/LongContextLM-Survey" rel="noopener noreferrer">GitHub</a> ·
+                    <a href="https://github.com/dove667/LongContextLM-Survey/blob/master/report/main.pdf" rel="noopener noreferrer">报告</a></span>
+            </div>
+            <p class="row meta"><span>自然语言处理课程项目 · 南方科技大学</span><span class="project-date">2026.05</span></p>
+            <p>在当时的 Hugging Face 实现下，Mamba 的解码延迟对输入长度更不敏感，但单步开销更高。固定生成 128 个 token，输入从 256 增至 16K 时，Llama 从 28.16 增至 46.58 ms/token，Mamba 约为 73 ms/token。项目还在 RULER 和 LongBench 上对比了两者的长上下文能力，并分析了模型层数、算子优化和预填充全序列 logits 的开销。</p>
+        </article>
+        <article>
+            <div class="row">
+                <h3>南科大 RAG 问答系统</h3>
+                <span class="links"><a href="https://github.com/dove667/SUSTech-RAG" rel="noopener noreferrer">GitHub</a></span>
+            </div>
+            <p class="row meta"><span>人工智能大模型课程项目 · 南方科技大学</span><span class="project-date">2026.04</span></p>
+            <p>面向南科大公开网页，搭建从抓取、清洗和索引到检索、重排和生成的问答管线。通过 FastAPI 和 Vue 3 提供 Web 问答，支持切换本地 llama.cpp 与多卡集群 vLLM 后端。</p>
+        </article>
+        <article>
+            <div class="row">
+                <h3>CloverLeaf 编译优化</h3>
+                <span class="links"><a href="https://github.com/dove667/CloverLeaf_SCC" rel="noopener noreferrer">GitHub</a> ·
+                    <a href="https://github.com/dove667/CloverLeaf_SCC/blob/main/result/sustecsc_13_Cloverleaf_report.pdf" rel="noopener noreferrer">报告</a></span>
+            </div>
+            <p class="row meta"><span>南方科技大学超算竞赛 · 编译优化挑战赛单项第一</span><span class="project-date">2025.08</span></p>
+            <p>在双节点上优化二维可压缩流体模拟程序，使用 Intel Advisor Roofline 和 MPI 性能统计定位瓶颈，比较 GNU、Intel 等工具链及 MPI/OpenMP 配置。Intel 配置下，算例一耗时从 373.38 秒降至 337.33 秒，两个算例均通过 0.5% 误差校验。</p>
+        </article>
     </section>
 </div>
 <div class="cv-page" lang="en">
     <header>
-        <h1>Sihua Zhang <span lang="zh-CN">张思华</span> <span class="meta">Dove</span></h1>
+        <h1>Sihua Zhang <span lang="zh-CN">张思华</span></h1>
         <p>Undergraduate, School of Artificial Intelligence, SUSTech</p>
         <p class="meta">
             <a href="mailto:12410106@mail.sustech.edu.cn">12410106@mail.sustech.edu.cn</a> ·
             <a href="https://github.com/dove667" rel="noopener noreferrer">github.com/dove667</a> ·
             <a href="https://dove667.github.io" rel="noopener noreferrer">dove667.github.io</a>
         </p>
-        <p class="focus">Research focus: knowledge distillation, learning dynamics,
-            and real-time voice and full-duplex interaction.</p>
+        <p class="focus">Research focus: real-time voice and full-duplex interaction, knowledge distillation,
+            and learning dynamics</p>
     </header>
 
     <section>
@@ -147,41 +208,77 @@
             <span class="meta">2024 - 2028 (expected)</span>
         </div>
         <p>B.Eng. in Artificial Intelligence · GPA: 3.75/4.0 (Year 1), 3.94/4.0 (Year 2)</p>
+        <p>SUSTech Rixin University Motto Scholarship, 2026</p>
     </section>
 
     <section>
         <h2>Research Experience</h2>
-        <div class="row">
+        <section class="research-group">
             <h3>Undergraduate Student - Guanhua Chen's Group</h3>
-        </div>
-        <p class="meta">Department of Statistics and Data Science, SUSTech</p>
-        <article>
+            <p class="meta">Department of Statistics and Data Science, SUSTech</p>
+            <article>
+                <div class="row">
+                    <h4>On-Policy Distillation (OPD) · Dynamics and Efficiency</h4>
+                    <span class="meta">2026.11 - Present</span>
+                </div>
+                <ul>
+                    <li><strong>Decision and execution transfer:</strong> Hypothesized that in OPD, decisions can transfer faster
+                        than execution skills, leading to repetition and length-limit hits. Small Qwen2.5 and Qwen3 studies on L40
+                        GPUs compared answering now with continuing from matched prefixes and tested EOS-gradient masking.
+                        Causal evidence remains inconclusive.</li>
+                    <li><strong>Asynchronous rollouts and data pools:</strong> Explored decoupling generation from updates and
+                        selecting, reusing, and refreshing trajectories by policy lag and sample value. Reproduced related methods;
+                        the proposed strategies await controlled evaluation.</li>
+                </ul>
+            </article>
+            <article>
+                <div class="row">
+                    <h4>Enterprise Full-Duplex Interaction · Ping An Technology</h4>
+                    <span class="meta">2026.09 - Present</span>
+                </div>
+                <p class="meta">Research group student lead</p>
+                <ul>
+                    <li>Helped define a turn prediction approach to meet behavior control requirements in financial services.
+                        Built a prototype voice agent harness that combines a lightweight predictor running at short intervals
+                        with a state machine to validate explicit control of turn transitions.</li>
+                    <li>Built an automated annotation pipeline. In initial tests, precision and recall for each label were within
+                        5 percentage points of human annotation, with large-scale validation underway at Ping An Technology.</li>
+                    <li>Prototyped a speech data synthesis pipeline covering complex full-duplex scenarios
+                        to support future training of the turn predictor.</li>
+                </ul>
+            </article>
+            <article>
+                <div class="row">
+                    <h4>Efficient LLM Inference under Resource Constraints</h4>
+                    <span class="meta">2026.04 - 2026.07</span>
+                </div>
+                <ul>
+                    <li>Studied long-context decoding under memory and bandwidth constraints, focusing on query-dependent
+                        retrieval of important KV entries and eviction of low-importance entries.</li>
+                </ul>
+            </article>
+        </section>
+        <section class="research-group">
             <div class="row">
-                <h3>On-policy Distillation and Learning Dynamics</h3>
-                <span class="meta">2026.11 - Present</span>
+                <h3>iMED Lab · AI in Education Group · Undergraduate Research</h3>
+                <span class="meta">2025.02 - 2026.04</span>
             </div>
-            <p>Study on-policy distillation (OPD) and learning dynamics,
-                focusing on mechanisms of reasoning transfer from teacher to student models.</p>
-        </article>
-        <article>
-            <div class="row">
-                <h3>Enterprise Full-Duplex Interaction · Ping An Technology</h3>
-                <span class="meta">2026.09 - Present</span>
-            </div>
-            <ul>
-                <li>Research enterprise-level full-duplex interaction models and systems;
-                    contribute to defining the technical approach.</li>
-                <li>Contribute to the design and development of data pipelines and the harness.</li>
-            </ul>
-        </article>
-        <article>
-            <div class="row">
-                <h3>Efficient LLM Inference under Resource Constraints</h3>
-                <span class="meta">2026.04 - 2026.07</span>
-            </div>
-            <p>Studied efficient LLM inference under resource constraints,
-                exploring KV cache management and compression.</p>
-        </article>
+            <article>
+                <h4>AutoPPT · Automated Teaching Slide Generation</h4>
+                <ul>
+                    <li>In late 2025, tools for converting textbooks into teaching slides were scarce and Agent Skills were
+                        not widely used. Co-developed AutoPPT with another undergraduate, using LLMs and Slidev to convert
+                        lengthy textbooks into slides. Software copyright No. 2026SR0657993 (SUSTech).</li>
+                </ul>
+            </article>
+            <article>
+                <h4>Gender Bias in Paper Scoring with LLM as a Judge</h4>
+                <ul>
+                    <li>Designed controlled intervention experiments to test whether author gender cues influence paper
+                        scores assigned by LLM judges. Limited sample size kept the study exploratory.</li>
+                </ul>
+            </article>
+        </section>
     </section>
 
     <section>
@@ -190,31 +287,47 @@
             <div class="row">
                 <h3>Muon Optimizer on nanoGPT</h3>
                 <span class="links">
-                    <a href="https://github.com/dove667/muon-nanogpt" rel="noopener noreferrer">Code</a> ·
+                    <a href="https://github.com/dove667/muon-nanogpt" rel="noopener noreferrer">GitHub</a> ·
                     <a href="https://github.com/dove667/muon-nanogpt/blob/main/docs/final_report/report.pdf"
                         rel="noopener noreferrer">Report</a>
                 </span>
             </div>
-            <p class="meta">Mathematical Foundations of AI course project · SUSTech</p>
-            <ul>
-                <li>Studied Newton-Schulz schedules for GPT pretraining on 100M FineWeb-10B
-                    tokens using one RTX 4090. Muon validation loss: <strong>4.28-4.53</strong>;
-                    AdamW: <strong>5.37</strong>. Multi-seed experiments supported fast5.</li>
-                <li>Found that deeper orthogonalization improved update geometry without
-                    further validation-loss gains.</li>
-            </ul>
+            <p class="row meta"><span>Mathematical Foundations of AI course project · SUSTech</span><span class="project-date">2026.06</span></p>
+            <p>Benchmarked AdamW, Muon Newton–Schulz schedules, and Polar Express on one RTX 4090 with a fixed
+                100M-token budget, tracking validation loss, runtime, and update spectra. Fast5 reached
+                <strong>4.28</strong> validation loss versus <strong>5.37</strong> for AdamW and outperformed two deeper
+                orthogonalization schedules across three seeds.</p>
         </article>
-    </section>
-
-    <section>
-        <h2>Additional Projects</h2>
-        <p><a href="https://github.com/dove667/LongContextLM-Survey" rel="noopener noreferrer">
-            Long-Context LM Survey</a>: compared Llama-3.1-8B and Falcon3-Mamba-7B on RULER
-            and LongBench; profiled HF/vLLM TTFT, TPOT and memory.</p>
-        <p><a href="https://github.com/dove667/SUSTech-RAG" rel="noopener noreferrer">SUSTech RAG</a>:
-            built data acquisition, retrieval and generation with frontend/backend services.</p>
-        <p class="meta">Selected self-study: CS336 (Stanford) · CSE 234 (UC San Diego) ·
-            CS 285 (UC Berkeley) · 6.S184 Flow &amp; Diffusion Models (MIT)</p>
+        <article>
+            <div class="row">
+                <h3>Long-Context LM Survey and Experiments</h3>
+                <span class="links"><a href="https://github.com/dove667/LongContextLM-Survey" rel="noopener noreferrer">GitHub</a> ·
+                    <a href="https://github.com/dove667/LongContextLM-Survey/blob/master/report/main.pdf" rel="noopener noreferrer">Report</a></span>
+            </div>
+            <p class="row meta"><span>Natural Language Processing course project · SUSTech</span><span class="project-date">2026.05</span></p>
+            <p>On the tested Hugging Face stack, Mamba's decode latency was less sensitive to input length and higher per token.
+                With 256 to 16K input tokens and 128 output tokens, Llama rose from 28.16 to 46.58 ms/token while Mamba stayed
+                near 73. Evaluated both models on RULER and LongBench and analyzed model depth, kernel efficiency, and prefill logits.</p>
+        </article>
+        <article>
+            <div class="row">
+                <h3>SUSTech Campus RAG</h3>
+                <span class="links"><a href="https://github.com/dove667/SUSTech-RAG" rel="noopener noreferrer">GitHub</a></span>
+            </div>
+            <p class="row meta"><span>Large AI Models course project · SUSTech</span><span class="project-date">2026.04</span></p>
+            <p>Built campus Q&amp;A from public SUSTech webpages, covering crawling, cleaning, indexing, retrieval,
+                reranking, and generation. Served it through FastAPI and Vue 3 with local llama.cpp and cluster vLLM backends.</p>
+        </article>
+        <article>
+            <div class="row">
+                <h3>CloverLeaf Compiler Optimization</h3>
+                <span class="links"><a href="https://github.com/dove667/CloverLeaf_SCC" rel="noopener noreferrer">GitHub</a> ·
+                    <a href="https://github.com/dove667/CloverLeaf_SCC/blob/main/result/sustecsc_13_Cloverleaf_report.pdf" rel="noopener noreferrer">Report</a></span>
+            </div>
+            <p class="row meta"><span>First place, Compiler Optimization Challenge · SUSTech Supercomputing Competition</span><span class="project-date">2025.08</span></p>
+            <p>Tuned compiler flags and MPI/OpenMP for a two-node 2D fluid benchmark using Intel Advisor Roofline and MPI profiling.
+                Intel case 1 dropped from 373.38 s to 337.33 s, with both cases within 0.5% tolerance.</p>
+        </article>
     </section>
 
 </div>
