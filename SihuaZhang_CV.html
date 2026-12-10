@@ -53,9 +53,9 @@
         .cv-page + .cv-page { margin-top: 48px; }
         @media print {
             body { max-width: none; margin: 0; font-size: 9.4pt; line-height: 1.22; }
-            h2 { margin-top: 9px; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-            p { margin-block: 2px; }
-            article { margin-bottom: 3px; }
+            h2 { margin-top: 8px; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+            p { margin-block: 1px; }
+            article { margin-bottom: 2px; }
             li { margin-bottom: 1px; }
             .cv-page + .cv-page { margin-top: 0; break-before: page; }
         }
@@ -100,8 +100,8 @@
                     <span class="meta">2026.11 - 至今</span>
                 </div>
                 <ul>
-                    <li><strong>决策与执行的迁移：</strong>提出决策迁移快于执行能力可能导致 OPD 中的重复生成和长度触顶。在 L40 上开展 Qwen2.5、Qwen3 小规模实验，固定推理前缀，对照「立即作答」与「继续推理」，并测试屏蔽 EOS 梯度的影响。现有证据尚不足以确认因果机制。</li>
-                    <li><strong>异步 rollout 与数据池：</strong>针对反复采样的吞吐瓶颈，探索将 rollout 与参数更新解耦，按策略滞后程度和样本价值筛选、复用和补充轨迹。已复现部分相关方法，自有策略尚未开展对照实验。</li>
+                    <li><strong>决策与执行的迁移：</strong>基于相关工作对学生 rollout 更新价值与继续推理收益（continuation value）不匹配的分析，提出决策与执行能力在 OPD 中可能以不同速度迁移的假设。在 Qwen 上固定推理前缀，对「立即作答」和「继续推理」开展因果干预实验。目标是量化两类能力的迁移速度，为蒸馏与后训练中组合使用 SFT 和 OPD 提供依据。</li>
+                    <li><strong>异步 rollout 与数据池：</strong>结合策略滞后程度、样本的学习价值，以及样本与当前学生模型和教师模型的亲和性，探索轨迹筛选与复用，以减少重复采样、提高训练吞吐。</li>
                 </ul>
             </article>
             <article>
@@ -112,7 +112,7 @@
                 <p class="meta">课题组学生负责人</p>
                 <ul>
                     <li>面向金融场景的行为管控要求，参与制定基于话轮预测器的技术路线。实现全双工语音智能体 harness 原型，由小型模型高频判断交互状态，结合状态机管理话轮切换，验证了独立控制话轮的可行性。</li>
-                    <li>实现自动化数据标注管线。初步测试中，各标签的精确率和召回率与人工标注的差距均低于 5 个百分点，平安科技正在开展大规模验证。</li>
+                    <li>实现自动化标注管线。初测中，各标签的精确率和召回率与人工标注的差距均低于 5 个百分点。</li>
                     <li>实现语音数据合成管线原型，覆盖多种复杂的全双工交互场景，为后续话轮预测器训练提供合成数据。</li>
                 </ul>
             </article>
@@ -122,7 +122,7 @@
                     <span class="meta">2026.04 - 2026.07</span>
                 </div>
                 <ul>
-                    <li>调研面向显存与带宽受限的长上下文解码，探索按当前查询选择性读取关键 KV 条目，以及淘汰低重要性条目的缓存压缩策略。</li>
+                    <li>受 attention sink 现象启发，提出假设：长程 Agent 任务的当前步骤只需要历史上下文中的少量信息。探索按当前任务选择 KV 条目，目标是提高推理吞吐、降低显存占用，同时使任务表现与成功率接近全量 KV Cache 基线。</li>
                 </ul>
             </article>
         </section>
@@ -140,7 +140,7 @@
             <article>
                 <h4>LLM as a Judge 在论文评分场景中的性别偏见</h4>
                 <ul>
-                    <li>设计控制变量和干预实验，探索作者性别线索是否影响 LLM 的论文评分。受样本量限制，研究止于探索阶段。</li>
+                    <li>设计控制变量和干预实验，研究作者性别线索对 LLM 论文评分的影响。</li>
                 </ul>
             </article>
         </section>
@@ -158,7 +158,7 @@
                 </span>
             </div>
             <p class="row meta"><span>人工智能数学基础课程项目 · 南方科技大学</span><span class="project-date">2026.06</span></p>
-            <p>固定模型、训练配置和 1 亿 token 预算，在单张 RTX 4090 上对比 AdamW、Muon 的 Newton–Schulz 系数调度及 Polar Express，测量验证损失、运行时间与更新矩阵频谱。验证损失从 AdamW 的 <strong>5.37</strong> 降至 fast5 的 <strong>4.28</strong>。三组随机种子对照中，fast5 均优于两种更深的正交化配置。</p>
+            <p>比较 Muon 中 Newton–Schulz 正交化多项式的系数 (a, b, c) 调度。相同模型和 1 亿 token 预算下，连续五步使用快速系数 (3.4445, −4.7750, 2.0315) 时，验证损失为 <strong>4.28</strong>，AdamW 为 <strong>5.37</strong>。三组随机种子下，五步方案均优于四步快接五步稳的混合调度和九步 Polar Express。</p>
         </article>
         <article>
             <div class="row">
@@ -167,7 +167,7 @@
                     <a href="https://github.com/dove667/LongContextLM-Survey/blob/master/report/main.pdf" rel="noopener noreferrer">报告</a></span>
             </div>
             <p class="row meta"><span>自然语言处理课程项目 · 南方科技大学</span><span class="project-date">2026.05</span></p>
-            <p>在当时的 Hugging Face 实现下，Mamba 的解码延迟对输入长度更不敏感，但单步开销更高。固定生成 128 个 token，输入从 256 增至 16K 时，Llama 从 28.16 增至 46.58 ms/token，Mamba 约为 73 ms/token。项目还在 RULER 和 LongBench 上对比了两者的长上下文能力，并分析了模型层数、算子优化和预填充全序列 logits 的开销。</p>
+            <p>在 RULER 和 LongBench 上对比 Llama 与 Falcon3-Mamba，并评估推理效率。在 Hugging Face 上固定生成 128 个 token，输入从 256 增至 16K 时，Mamba 的解码延迟保持在 <strong>72.73–73.34 ms/token</strong>。</p>
         </article>
         <article>
             <div class="row">
@@ -184,8 +184,13 @@
                     <a href="https://github.com/dove667/CloverLeaf_SCC/blob/main/result/sustecsc_13_Cloverleaf_report.pdf" rel="noopener noreferrer">报告</a></span>
             </div>
             <p class="row meta"><span>南方科技大学超算竞赛 · 编译优化挑战赛单项第一</span><span class="project-date">2025.08</span></p>
-            <p>在双节点上优化二维可压缩流体模拟程序，使用 Intel Advisor Roofline 和 MPI 性能统计定位瓶颈，比较 GNU、Intel 等工具链及 MPI/OpenMP 配置。Intel 配置下，算例一耗时从 373.38 秒降至 337.33 秒，两个算例均通过 0.5% 误差校验。</p>
+            <p>使用 Intel Advisor Roofline 和 MPI 性能分析指导编译与并行配置优化。Intel 双节点测试中，算例一耗时从 <strong>373.38 秒降至 337.33 秒</strong>，两个算例均通过正确性校验。</p>
         </article>
+    </section>
+    <section>
+        <h2>技术技能</h2>
+        <p><strong>模型训练与推理：</strong>PyTorch、Hugging Face Transformers、vLLM、SGLang-Omni</p>
+        <p><strong>开发与部署：</strong>Python、Git、Linux、Docker</p>
     </section>
 </div>
 <div class="cv-page" lang="en">
@@ -222,13 +227,11 @@
                     <span class="meta">2026.11 - Present</span>
                 </div>
                 <ul>
-                    <li><strong>Decision and execution transfer:</strong> Hypothesized that in OPD, decisions can transfer faster
-                        than execution skills, leading to repetition and length-limit hits. Small Qwen2.5 and Qwen3 studies on L40
-                        GPUs compared answering now with continuing from matched prefixes and tested EOS-gradient masking.
-                        Causal evidence remains inconclusive.</li>
-                    <li><strong>Asynchronous rollouts and data pools:</strong> Explored decoupling generation from updates and
-                        selecting, reusing, and refreshing trajectories by policy lag and sample value. Reproduced related methods;
-                        the proposed strategies await controlled evaluation.</li>
+                    <li><strong>Decision and execution transfer:</strong> Mismatch between rollout update value and continuation value
+                        motivated a hypothesis of unequal transfer rates in OPD. Ran causal intervention experiments on Qwen at fixed
+                        prefixes. Aim: quantify both rates and inform how to combine SFT and OPD in distillation and post-training.</li>
+                    <li><strong>Asynchronous rollouts and data pools:</strong> Explore trajectory selection and reuse based on policy lag,
+                        learning value, and affinity to the current student and teacher, aiming to cut sampling overhead and improve throughput.</li>
                 </ul>
             </article>
             <article>
@@ -241,8 +244,8 @@
                     <li>Helped define a turn prediction approach to meet behavior control requirements in financial services.
                         Built a prototype voice agent harness that combines a lightweight predictor running at short intervals
                         with a state machine to validate explicit control of turn transitions.</li>
-                    <li>Built an automated annotation pipeline. In initial tests, precision and recall for each label were within
-                        5 percentage points of human annotation, with large-scale validation underway at Ping An Technology.</li>
+                    <li>Built an automated annotation pipeline. In initial tests, per-label precision and recall differed from human
+                        annotation by less than 5 percentage points.</li>
                     <li>Prototyped a speech data synthesis pipeline covering complex full-duplex scenarios
                         to support future training of the turn predictor.</li>
                 </ul>
@@ -253,8 +256,9 @@
                     <span class="meta">2026.04 - 2026.07</span>
                 </div>
                 <ul>
-                    <li>Studied long-context decoding under memory and bandwidth constraints, focusing on query-dependent
-                        retrieval of important KV entries and eviction of low-importance entries.</li>
+                    <li>Inspired by attention sinks, hypothesized that each step in a long-horizon agent task needs only a small part
+                        of its history. Explored task-aware KV selection to improve throughput and reduce GPU memory use while keeping
+                        task quality and success rates close to the full-cache baseline.</li>
                 </ul>
             </article>
         </section>
@@ -274,8 +278,7 @@
             <article>
                 <h4>Gender Bias in Paper Scoring with LLM as a Judge</h4>
                 <ul>
-                    <li>Designed controlled intervention experiments to test whether author gender cues influence paper
-                        scores assigned by LLM judges. Limited sample size kept the study exploratory.</li>
+                    <li>Designed controlled intervention experiments to study how author gender cues affect paper scores assigned by LLM judges.</li>
                 </ul>
             </article>
         </section>
@@ -293,10 +296,9 @@
                 </span>
             </div>
             <p class="row meta"><span>Mathematical Foundations of AI course project · SUSTech</span><span class="project-date">2026.06</span></p>
-            <p>Benchmarked AdamW, Muon Newton–Schulz schedules, and Polar Express on one RTX 4090 with a fixed
-                100M-token budget, tracking validation loss, runtime, and update spectra. Fast5 reached
-                <strong>4.28</strong> validation loss versus <strong>5.37</strong> for AdamW and outperformed two deeper
-                orthogonalization schedules across three seeds.</p>
+            <p>Tuned Muon's Newton–Schulz coefficients (a, b, c). Five steps at (3.4445, −4.7750, 2.0315) reached
+                <strong>4.28</strong> val. loss vs. AdamW's <strong>5.37</strong> at 100M tokens, beating 4 fast + 5 stable steps
+                and 9-step Polar Express across three seeds.</p>
         </article>
         <article>
             <div class="row">
@@ -305,9 +307,8 @@
                     <a href="https://github.com/dove667/LongContextLM-Survey/blob/master/report/main.pdf" rel="noopener noreferrer">Report</a></span>
             </div>
             <p class="row meta"><span>Natural Language Processing course project · SUSTech</span><span class="project-date">2026.05</span></p>
-            <p>On the tested Hugging Face stack, Mamba's decode latency was less sensitive to input length and higher per token.
-                With 256 to 16K input tokens and 128 output tokens, Llama rose from 28.16 to 46.58 ms/token while Mamba stayed
-                near 73. Evaluated both models on RULER and LongBench and analyzed model depth, kernel efficiency, and prefill logits.</p>
+            <p>Evaluated Llama and Falcon3-Mamba on RULER and LongBench. On Hugging Face, Mamba decode latency stayed at
+                <strong>72.73–73.34 ms/token</strong> as input grew from 256 to 16K tokens, with the output fixed at 128 tokens.</p>
         </article>
         <article>
             <div class="row">
@@ -325,11 +326,16 @@
                     <a href="https://github.com/dove667/CloverLeaf_SCC/blob/main/result/sustecsc_13_Cloverleaf_report.pdf" rel="noopener noreferrer">Report</a></span>
             </div>
             <p class="row meta"><span>First place, Compiler Optimization Challenge · SUSTech Supercomputing Competition</span><span class="project-date">2025.08</span></p>
-            <p>Tuned compiler flags and MPI/OpenMP for a two-node 2D fluid benchmark using Intel Advisor Roofline and MPI profiling.
-                Intel case 1 dropped from 373.38 s to 337.33 s, with both cases within 0.5% tolerance.</p>
+            <p>Tuned compiler and parallel settings using Intel Advisor Roofline and MPI profiling. On two nodes with Intel,
+                case 1 fell from <strong>373.38 s to 337.33 s</strong>, and both cases passed validation.</p>
         </article>
     </section>
 
+    <section>
+        <h2>Technical Skills</h2>
+        <p><strong>Model training and inference:</strong> PyTorch, Hugging Face Transformers, vLLM, SGLang-Omni</p>
+        <p><strong>Development and deployment:</strong> Python, Git, Linux, Docker</p>
+    </section>
 </div>
 </main>
 </body>
